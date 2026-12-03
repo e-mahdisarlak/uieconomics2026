@@ -2083,6 +2083,107 @@
       white-space: nowrap;
     }
 
+    /* ==========================================
+       SECRETARY'S CLOSING LETTER (finale)
+       ========================================== */
+    .secretary-letter {
+      max-width: 880px;
+      margin: 2.6rem auto 0;
+      text-align: right;
+      padding: 2.2rem 2.4rem 2rem;
+      border-radius: 24px;
+      background:
+        radial-gradient(120% 90% at 100% 0%, rgba(223, 177, 91, 0.16), transparent 58%),
+        linear-gradient(160deg, rgba(102, 34, 75, 0.55), rgba(38, 12, 28, 0.82) 60%, rgba(20, 8, 16, 0.9));
+      border: 1px solid rgba(223, 177, 91, 0.5);
+      box-shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      position: relative;
+      overflow: hidden;
+    }
+    .secretary-letter::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 22px;
+      bottom: 22px;
+      width: 3px;
+      border-radius: 3px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      opacity: 0.85;
+    }
+    html[data-theme="light"] .secretary-letter {
+      background: linear-gradient(160deg, rgba(176, 122, 24, 0.10), rgba(102, 34, 75, 0.06) 55%, rgba(255, 255, 255, 0.65));
+      border-color: rgba(102, 34, 75, 0.22);
+    }
+    .letter-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--gold);
+      border: 1px solid rgba(223, 177, 91, 0.4);
+      background: rgba(102, 34, 75, 0.35);
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
+    html[data-theme="light"] .letter-eyebrow {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--brand-core);
+      border-color: rgba(102, 34, 75, 0.28);
+    }
+    .letter-body { font-size: 1rem; line-height: 2.1; color: var(--text-secondary); }
+    .letter-body p { margin: 0 0 1.05rem; }
+    .letter-body p:last-child { margin-bottom: 0; }
+    .letter-body .letter-salutation {
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 1.1rem;
+    }
+    .letter-body strong { color: var(--text-primary); font-weight: 800; }
+    .letter-body .letter-thanks { color: var(--text-primary); }
+    .letter-sign {
+      margin-top: 1.7rem;
+      padding-top: 1.2rem;
+      border-top: 1px dashed rgba(223, 177, 91, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .letter-sign .sign-name {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: -0.01em;
+    }
+    .letter-sign .sign-role {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .letter-sign .sign-seal {
+      margin-inline-start: auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(223, 177, 91, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    @media (max-width: 760px) {
+      .secretary-letter { padding: 1.5rem 1.35rem 1.4rem; border-radius: 18px; }
+      .letter-body { font-size: 0.94rem; line-height: 2; }
+      .letter-sign .sign-seal { display: none; }
+    }
+
     footer {
       text-align: center;
       padding: 2rem 1.5rem 3rem;
@@ -3037,7 +3138,7 @@
     <div class="step-dot" data-target="#sec-charts28" data-title="نمودارهای تحلیلی دوره ۱۴۰۴"></div>
     <div class="step-dot" data-target="#sec-pillars" data-title="کارنامه ۹ محوره انجمن"></div>
     <div class="step-dot" data-target="#sec-compare" data-title="تحلیل مقایسه‌ای سه دوره"></div>
-    <div class="step-dot" data-target="#sec-gallery" data-title="به یادگار؛ قاب این جلسه"></div>
+    <div class="step-dot" data-target="#sec-gallery" data-title="به یادگار؛ قاب این جلسه و یادداشت دبیر"></div>
     <div class="step-dot" data-target="#sec-finale" data-title="جمع‌بندی اختتامیه"></div>
   </div>
 
@@ -4306,6 +4407,67 @@
         <span>⌕</span>
         <span>برای بزرگ‌نمایی روی تصویر کلیک کنید؛ با کلید Esc ببندید.</span>
       </div>
+
+        <!-- Secretary's closing letter -->
+        <div class="secretary-letter reveal">
+          <span class="letter-eyebrow">✍️ یادداشت دبیر انجمن</span>
+          <div class="letter-body">
+            <p class="letter-salutation">همراهان مسیر،</p>
+            <p>
+              وقتی دوره‌ی مسئولیت انجمن علمی اقتصاد به من سپرده شد، بیشتر از هر چیز به یک چیز فکر می‌کردم:
+              انجمنی که دانشجو در آن فقط «مخاطب» نباشد، بلکه در ساختنش سهم داشته باشد. امروز که در پایان
+              این راه ایستاده‌ام، با اطمینان می‌گویم این سهم ساخته شد — نه با شعار، بلکه با ۶۱ برنامه،
+              ۳٬۳۸۶ بار همراهی و ۳۸۳ ساعت کارِ ثبت‌شده.
+            </p>
+            <p>
+              این اعداد را نمی‌گویم که به آن‌ها ببالیم؛ می‌گویم چون پشت هر عدد، یک شبِ بی‌خواب، یک تماسِ
+              دیرهنگام، یک پیامِ «می‌شود؟» و یک «بله» ایستاده است. کارگاه‌هایی که با حداقل امکانات برگزار شد،
+              نشست‌هایی که مهمانشان را با اصرار و پیگیری آوردیم، نشریاتی که دیر رسیدند اما رسیدند، و جمعی
+              که هر بار بیشتر شد.
+            </p>
+            <p class="letter-thanks">
+              سپاس، اول از <strong>خدای مهربان</strong> که این توفیق را داد.
+            </p>
+            <p class="letter-thanks">
+              سپاس از <strong>اعضای شورای مرکزی</strong>؛ کسانی که اگر نبودند، این گزارش فقط چند صفحه عدد بود.
+              از هر یک از شما برای ساعت‌هایی که گذاشتید، برای ایده‌هایی که دادید و برای تحملِ روزهای سخت،
+              صمیمانه ممنونم. تیمِ این دوره ترکیبی بود از تجربه و انرژی؛ و این ترکیب، کارِ بزرگی کرد.
+            </p>
+            <p class="letter-thanks">
+              سپاس از <strong>دکتر نجمه ساجدیان‌فرد</strong>، استاد مشاور انجمن؛ برای صبر، راهنمایی و اعتمادی
+              که در سخت‌ترین تصمیم‌ها پشتوانه‌مان بود.
+            </p>
+            <p class="letter-thanks">
+              سپاس از <strong>همکاران دوره‌های گذشته</strong> که انجمن را به اینجا رساندند؛ مسیری که ما
+              ادامه دادیم، پیش از ما ساخته شده بود.
+            </p>
+            <p class="letter-thanks">
+              سپاس از <strong>۴۶ داوطلب شورای عمومی</strong>؛ سرمایه‌ی واقعی انجمن همین آمادگی برای بودن است.
+              شورای عمومی جایی است که ایده‌های تازه از آن بیرون می‌آید و اگر جدی گرفته شود، آینده‌ی انجمن
+              همین‌جاست.
+            </p>
+            <p class="letter-thanks">
+              و سپاس از <strong>شما دانشجویان</strong>؛ برای اینکه آمدید. برای اینکه سؤال پرسیدید، نقد کردید
+              و ما را تنها نگذاشتید. انجمن بدون مخاطبِ مطالبه‌گر، فقط یک تشکیلات است.
+            </p>
+            <p>
+              چیزی که برای دوره‌ی بعد آرزو می‌کنم، بیش از عدد و آمار است: اینکه انجمن جسورتر باشد،
+              برنامه‌های بلندمدت‌تری بسازد و صدای اقتصادِ دانشکده را جدی‌تر به بیرون برساند. ما راه را باز
+              کردیم؛ ادامه‌اش را با هم می‌رویم.
+            </p>
+            <p>
+              از همه‌ی کسانی که در این یک سال، حتی با یک پیام یا یک حضور، کنارمان بودند: ممنونم.
+            </p>
+          </div>
+          <div class="letter-sign">
+            <div>
+              <div class="sign-name">مهدی سرلک</div>
+              <div class="sign-role">دبیر انجمن علمی اقتصاد دانشگاه اصفهان<br/>دوره ۱۴۰۴ – ۱۴۰۵</div>
+            </div>
+            <div class="sign-seal">✦</div>
+          </div>
+        </div>
+
     </section>
 
     <!-- ==========================================
@@ -6103,5 +6265,5 @@
 
     })();
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6411ae12f6d3065',t:'MTc5NjI4NTUzMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6411ae12f6d3065',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a641482c4d183065',t:'MTc5NjI4NzM4Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a641482c4d183065',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
